@@ -11,16 +11,20 @@ def parse_input(input: list):
     for key in input:
         puzzle_input[int(key)] += 1
 
-    return sorted(puzzle_input.items(), key=lambda kv: kv[1], reverse=True)
+    return puzzle_input
 
 def solve_1(input: list) -> int:
     puzzle_input = parse_input(input)
-    logging.info(puzzle_input)
+    # logging.info(puzzle_input)
+    puzzle_input = sorted(puzzle_input.items(), key=lambda kv: kv[1], reverse=True)
     return puzzle_input[0][0] * puzzle_input[1][0] * puzzle_input[2][0]
 
 
 def solve_2(input: list) -> int:
-    pass
+    puzzle_input = parse_input(input)
+    # logging.info(puzzle_input)
+    puzzle_input = sorted(puzzle_input.items(), key=lambda kv: kv[1], reverse=False)
+    return puzzle_input[0][0] * puzzle_input[1][0] * puzzle_input[2][0]
 
 
 if __name__ == "__main__":
