@@ -35,6 +35,16 @@ def move_pos(start: str, end: str):
 
     return calculate_step_size(start, end)
 
+def optimise_program(input: list):
+    result = []
+    result.extend(input.count('r') * ['r'])
+    result.extend(input.count('v') * ['v'])
+    result.extend(input.count('b') * ['b'])
+    result.extend(input.count('g') * ['g'])
+    result.extend(input.count('y') * ['y'])
+    result.extend(input.count('o') * ['o'])
+    return result
+
 def solve_1(input: list) -> int:
     puzzle_input = parse_input(input)
     logging.info(puzzle_input)
@@ -50,7 +60,20 @@ def solve_1(input: list) -> int:
     return result
 
 def solve_2(input: list) -> int:
-    pass
+    puzzle_input = parse_input(input)
+
+    puzzle_input = optimise_program(puzzle_input)
+    logging.info(puzzle_input)
+
+    start = 'r'
+    result = 0
+    for c in puzzle_input:
+        delta = move_pos(start, c)
+        result += delta
+        logging.info(f'Move {delta} from {start} to {c}')
+        start = c
+
+    return result
 
 if __name__ == "__main__":
     # Parse CLI arguments
