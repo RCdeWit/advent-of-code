@@ -29,6 +29,23 @@ def count_squares(tree: set, tree_map: defaultdict, x_max: int, y_max: int):
 
     return result
 
+def count_squares_2(tree: set, tree_map: defaultdict, x_max: int, y_max: int):
+    x_base, y_base = tree
+
+    result = 0
+    for x in range(x_base+1, x_max):
+        for y in range(y_base, y_max):
+            if tree_map[(x, y)] == 1:
+                # logging.debug(f"Found tree: {(x, y_base)}")
+                delta_x = x - x_base
+                delta_y = y - y_base
+                # logging.debug(f"Delta: {delta}")
+                if tree_map[(x_base - delta_y, y_base + delta_x)] == 1 and tree_map[(x_base + delta_x - delta_y, y_base + delta_y + delta_x)] == 1:
+                    logging.info(f"Found square: {tree, (x, y), (x_base - delta_y, y_base + delta_x), (x_base + delta_x - delta_y, y_base + delta_y + delta_x)}")
+                    result += 1
+
+    return result
+
 
 def solve_1(input: list) -> int:
     puzzle_input = parse_input(input)
@@ -44,7 +61,11 @@ def solve_2(input: list) -> int:
     puzzle_input = parse_input(input)
     logging.info(puzzle_input)
 
-    return 0
+    result = 0
+    for tree in puzzle_input.copy():
+        result += count_squares_2(tree, puzzle_input, len(input[0]), len(input))
+
+    return result
 
 
 if __name__ == "__main__":
