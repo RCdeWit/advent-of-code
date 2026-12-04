@@ -1,5 +1,6 @@
 import argparse
 import logging
+from operator import concat
 import sys
 
 
@@ -41,9 +42,14 @@ def solve_1(input: list) -> int:
 
 def solve_2(input: list) -> int:
     puzzle_input = parse_input(input)
+
+    puzzle_input = ''.join(puzzle_input)
     logging.info(puzzle_input)
 
-    return 0
+    period = 1
+    while not test_pattern(puzzle_input, period):
+        period += 1
+    return period
 
 
 if __name__ == "__main__":
